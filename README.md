@@ -16,6 +16,7 @@ Built with SvelteKit, Drizzle on libsql, and the AI SDK on OpenRouter.
 - 🗣️ **Add, check off and listen by voice**: "Alexa, ask kitchen helper to add milk and eggs", "Alexa, tell kitchen helper I've got milk" or „Alexa, frag Küchenhelfer, was steht auf der Liste", optionally "for Lidl" when adding or reading, through a private Alexa skill in English or German ([setup](docs/alexa/setup.md))
 - 📸 **Snap a recipe or note**: attach a photo in the chat and let the assistant turn it into list items
 - 🛒 **Sorted for the supermarket**: ask the assistant to reorder the list in the order you'd walk through the store
+- 🧹 **Review duplicates**: use **Remove duplicates** in an empty assistant chat to find exact or near-identical items on the active list and confirm removal; different variants, quantities and checked states stay separate
 - 📌 **Basics per store**: keep the items you always buy and add them to the list in one tap; the Basics view also shows up to 24 recently used items, newest first
 - 💡 **Smart suggestions**: while typing, Tshopper suggests the basics and items you've added to that store before; searches treat `ä`/`a`/`ae`, `ö`/`o`/`oe`, and `ü`/`u`/`ue` as equivalent
 - 🔔 **Shopping progress notifications**: see how many items are left without opening the app
