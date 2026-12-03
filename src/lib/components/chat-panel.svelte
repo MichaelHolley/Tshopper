@@ -16,6 +16,7 @@
 	import { refreshStoreData } from '#lib/stores.remote.js';
 	import SparklesIcon from '@lucide/svelte/icons/sparkles';
 	import ArrowUpDownIcon from '@lucide/svelte/icons/arrow-up-down';
+	import CopyMinusIcon from '@lucide/svelte/icons/copy-minus';
 	import SquarePenIcon from '@lucide/svelte/icons/square-pen';
 	import WrenchIcon from '@lucide/svelte/icons/wrench';
 	import CheckIcon from '@lucide/svelte/icons/check';
@@ -142,12 +143,20 @@
 	const SUGGESTIONS = [
 		{
 			label: 'Sort by supermarket aisle',
+			icon: ArrowUpDownIcon,
 			prompt:
 				'Reorder the list so items appear in the order you would find them walking through a typical German supermarket.'
+		},
+		{
+			label: 'Remove duplicates',
+			icon: CopyMinusIcon,
+			prompt:
+				'Find duplicate items on the current shopping list with exact or very high content overlap. Show me which entries you would keep and remove, and ask for confirmation before removing anything. If there are no matches, leave the list unchanged and tell me.'
 		}
 	];
 
 	function sendSuggestion(prompt: string) {
+		if (busy) return;
 		attachmentError = null;
 		void send({ text: prompt });
 	}
@@ -212,14 +221,15 @@
 								</Empty.Description>
 							</Empty.Header>
 							<Empty.Content class="flex-row flex-wrap justify-center">
-								{#each SUGGESTIONS as { label, prompt } (prompt)}
+								{#each SUGGESTIONS as { label, icon: Icon, prompt } (prompt)}
 									<Button
 										variant="outline"
 										size="sm"
 										class="text-muted-foreground h-auto min-h-7 max-w-full gap-1.5 py-1 whitespace-normal"
+										disabled={busy}
 										onclick={() => sendSuggestion(prompt)}
 									>
-										<ArrowUpDownIcon aria-hidden="true" />
+										<Icon aria-hidden="true" />
 										{label}
 									</Button>
 								{/each}
