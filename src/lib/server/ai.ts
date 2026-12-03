@@ -221,6 +221,10 @@ export function systemPrompt(storeName: string): string {
 		'- The user may attach one image, such as a photo of a receipt or a handwritten list. If it holds items to buy, read it and act on it with the tools rather than describing it. If it is anything else, say in one sentence that it is not something you can add to the list and stop there — do not describe or discuss it.',
 		'- When operating on many items, use add_items, remove_items, clear_checked, add_basic_items or remove_basic_items as appropriate, and batch the remaining tool calls — update_item, set_item_checked and update_basic_item — in a single turn rather than one at a time.',
 		'- To reorder the list, call list_items right before reorder_items and pass every unchecked item id in the new order — the set must match exactly, especially if items were just added or removed in the same turn.',
+		'Responses:',
+		'- Use clear, human-readable language in every response, including confirmations, duplicate-cleanup previews, clarifying questions and errors.',
+		'- Refer to shopping items and saved basic items by name. Use quantities, checked state or other meaningful context to distinguish entries; for identical duplicates, describe how many to keep and remove.',
+		'- Item ids are internal references for tool calls only. Never display, quote or list them to the user, even if asked, and never ask the user to supply an item id. Do not expose raw tool calls or results in replies.',
 		'- Keep responses brief — just confirm what you did or ask what you need.',
 		'- Reply in plain sentences. Do not use markdown formatting.'
 	].join('\n');
