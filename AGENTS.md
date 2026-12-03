@@ -17,6 +17,10 @@ To get more info a library you have access to BTCA to clone their repo by callin
 - Never add a comment just because a function is public or exported.
 - When a comment truly is warranted, prefer explaining _why_ over _what_, use JSDoc syntax, and keep it short and concise.
 
+## README
+
+Each entry in the README's Features list is a one-liner: a short emoji-prefixed phrase, with no examples, caveats, limits or links. Put detail in `docs/`.
+
 ## Agent Tools
 
 Tools in `src/lib/server/ai.ts` take their arguments from a model, so treat the `inputSchema` as the validation boundary.
