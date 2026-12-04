@@ -5,12 +5,13 @@
 	import ChatDrawer from '#lib/components/chat-drawer.svelte';
 	import ChatPanel from '#lib/components/chat-panel.svelte';
 	import QueryBoundary from '#lib/components/query-boundary.svelte';
-	import StoreNav from '#lib/components/store-nav.svelte';
+	import StoreMenu from '#lib/components/store-menu.svelte';
 	import StoreRail from '#lib/components/store-rail.svelte';
 	import ViewSwitch from '#lib/components/view-switch.svelte';
 	import { setActiveStore } from '#lib/active-store.svelte.js';
 	import { getItems } from '#lib/items.remote.js';
 	import { getStores, refreshStoreData } from '#lib/stores.remote.js';
+	import { UNASSIGNED } from '#lib/store-entries.js';
 	import { untrack } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import SparklesIcon from '@lucide/svelte/icons/sparkles';
@@ -25,6 +26,7 @@
 	const headerButtonClass =
 		'text-primary hover:bg-primary/15 hover:text-primary dark:hover:bg-primary/15 aria-pressed:bg-primary/15';
 
+	const desktop = new MediaQuery('(min-width: 64rem)');
 	const wide = new MediaQuery('(min-width: 80rem)');
 
 	// Seeded once from the default-store preference; later preference edits must not yank the
@@ -32,15 +34,15 @@
 	const activeStore = setActiveStore(untrack(() => data.defaultStoreId));
 
 	const storesQuery = getStores();
+	const selectedStore = $derived(
+		activeStore.current === null
+			? UNASSIGNED
+			: storesQuery.current?.find((store) => store.id === activeStore.current)
+	);
 
 	// If the active store is deleted (here or in another session), fall back to Unassigned.
 	$effect(() => {
-		const stores = storesQuery.current;
-		if (
-			stores &&
-			activeStore.current !== null &&
-			!stores.some((s) => s.id === activeStore.current)
-		) {
+		if (storesQuery.current && activeStore.current !== null && !selectedStore) {
 			activeStore.current = null;
 		}
 	});
@@ -65,14 +67,6 @@
 	</div>
 {/snippet}
 
-{#snippet navSkeleton()}
-	<div class="flex animate-pulse gap-1.5 pb-1 lg:hidden" aria-hidden="true">
-		{#each { length: 3 }, i (i)}
-			<div class="bg-muted h-8 w-24 shrink-0 rounded-md"></div>
-		{/each}
-	</div>
-{/snippet}
-
 {#snippet listSkeleton()}
 	<div class="flex animate-pulse flex-col gap-2" aria-hidden="true">
 		<div class="bg-muted h-12 rounded-xl"></div>
@@ -87,9 +81,14 @@
 		<div
 			class="gutter mx-auto flex h-14 w-full max-w-2xl items-center justify-between gap-2 md:max-w-6xl lg:mx-0 lg:max-w-none"
 		>
-			<a href="/" class="text-primary text-lg leading-none font-extrabold tracking-tight"
-				>Tshopper</a
-			>
+			<div class="flex min-w-0 items-center gap-2">
+				{#if !desktop.current}
+					<StoreMenu class={headerButtonClass} />
+				{/if}
+				<a href="/" class="text-primary text-lg leading-none font-extrabold tracking-tight"
+					>Tshopper</a
+				>
+			</div>
 			<div class="flex items-center gap-1">
 				<Button
 					variant="ghost"
@@ -136,10 +135,22 @@
 			<div
 				class="gutter mx-auto flex w-full max-w-2xl flex-col gap-2 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] @3xl:max-w-6xl"
 			>
-				<ViewSwitch />
-				<QueryBoundary message="Could not load stores." skeleton={navSkeleton}>
-					<StoreNav class="lg:hidden" />
-				</QueryBoundary>
+				<div class="flex items-center justify-between gap-3">
+					<ViewSwitch />
+					<div class="flex min-w-0 items-center gap-2 text-sm font-medium lg:hidden">
+						<span
+							aria-hidden="true"
+							class={[
+								'size-2.5 shrink-0 rounded-full',
+								!selectedStore?.color && 'border border-current opacity-40'
+							]}
+							style={selectedStore?.color ? `background-color: ${selectedStore.color}` : undefined}
+						></span>
+						<span class="truncate" title={selectedStore?.name}>
+							{selectedStore?.name ?? 'Loading store…'}
+						</span>
+					</div>
+				</div>
 				<QueryBoundary message="Could not load your list." skeleton={listSkeleton}>
 					{@render children()}
 				</QueryBoundary>

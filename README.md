@@ -25,6 +25,11 @@ Built with SvelteKit, Drizzle on libsql, and the AI SDK on OpenRouter.
 - 🔒 **Private by default**: password-protected with login rate limiting
 - 🏠 **Self-hosted**: your data on your own server via one Docker Compose file
 
+## Store selection
+
+On phones and tablets, open the store menu in the top-left corner to switch lists. The current
+store appears beside List/Basics. On larger screens, choose a store from the sidebar.
+
 ## Development
 
 Copy `.env.example` to `.env` and fill it in, then:
