@@ -6,6 +6,8 @@
 	import { orderStoreEntries } from '#lib/store-entries.js';
 	import { openItems } from '#lib/store-items.js';
 
+	let { showHeading = true, onSelect }: { showHeading?: boolean; onSelect?: () => void } = $props();
+
 	const activeStore = getActiveStore();
 
 	// A single await: separate `$derived(await …)` declarations would load one after another.
@@ -16,7 +18,9 @@
 </script>
 
 <nav aria-label="Stores" class="flex flex-col gap-0.5 p-3">
-	<h2 class="text-muted-foreground px-2 pt-1 pb-2 text-xs font-medium">Stores</h2>
+	{#if showHeading}
+		<h2 class="text-muted-foreground px-2 pt-1 pb-2 text-xs font-medium">Stores</h2>
+	{/if}
 	{#each entries as entry (entry.id)}
 		{@const active = activeStore.current === entry.id}
 		{@const open = openItems(items, entry.id).length}
@@ -24,10 +28,13 @@
 			type="button"
 			aria-current={active ? 'true' : undefined}
 			class={[
-				'flex h-9 items-center gap-2.5 rounded-lg px-2 text-left text-sm transition-colors active:translate-y-px',
+				'focus-visible:ring-ring flex min-h-11 items-center gap-2.5 rounded-lg px-2 text-left text-sm transition-colors outline-none focus-visible:ring-2 active:translate-y-px lg:min-h-9',
 				active ? 'bg-muted ring-border font-semibold ring-1 ring-inset' : 'hover:bg-muted'
 			]}
-			onclick={() => selectStore(activeStore, entry.id)}
+			onclick={() => {
+				selectStore(activeStore, entry.id);
+				onSelect?.();
+			}}
 		>
 			<span
 				aria-hidden="true"
