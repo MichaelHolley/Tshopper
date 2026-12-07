@@ -25,7 +25,9 @@
 			aria-current={active ? 'true' : undefined}
 			class={[
 				'flex h-9 items-center gap-2.5 rounded-lg px-2 text-left text-sm transition-colors active:translate-y-px',
-				active ? 'bg-muted ring-border font-semibold ring-1 ring-inset' : 'hover:bg-muted'
+				active
+					? 'bg-secondary/10 text-secondary ring-secondary/25 dark:bg-primary/12 dark:text-primary dark:ring-primary/25 font-semibold ring-1 ring-inset'
+					: 'hover:bg-secondary/5 dark:hover:bg-primary/5'
 			]}
 			onclick={() => selectStore(activeStore, entry.id)}
 		>
@@ -40,7 +42,10 @@
 			<span class="min-w-0 flex-1 truncate">{entry.name}</span>
 			{#if open > 0}
 				<span
-					class={['text-xs tabular-nums', active ? 'text-foreground' : 'text-muted-foreground']}
+					class={[
+						'text-xs tabular-nums',
+						active ? 'text-secondary dark:text-primary' : 'text-muted-foreground'
+					]}
 					aria-label={`${open} ${open === 1 ? 'item' : 'items'}`}
 				>
 					{open}

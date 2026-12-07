@@ -37,7 +37,10 @@
 		value={activeStore.current ?? UNASSIGNED_VALUE}
 		onValueChange={(value) => selectStore(activeStore, value === UNASSIGNED_VALUE ? null : value)}
 	>
-		<Select.Trigger aria-label="Store" class="bg-background min-w-0 flex-1">
+		<Select.Trigger
+			aria-label="Store"
+			class="bg-background hover:bg-secondary/10 dark:hover:bg-primary/10 min-w-0 flex-1 [&>svg]:text-secondary dark:[&>svg]:text-primary"
+		>
 			<span class="flex min-w-0 items-center gap-2 font-medium">
 				{@render storeLabel(activeEntry)}
 			</span>
@@ -58,7 +61,9 @@
 			href={view.href}
 			variant="outline"
 			aria-current={active ? 'page' : undefined}
-			class={active ? 'bg-muted font-semibold' : 'text-muted-foreground'}
+			class={active
+				? 'border-secondary bg-secondary text-secondary-foreground hover:bg-secondary hover:text-secondary-foreground dark:border-primary dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary dark:hover:text-primary-foreground font-semibold'
+				: 'text-muted-foreground hover:bg-secondary/10 hover:text-secondary dark:hover:bg-primary/10 dark:hover:text-primary'}
 		>
 			{view.label}
 		</Button>

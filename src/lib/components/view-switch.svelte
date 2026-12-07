@@ -21,8 +21,8 @@
 			class={[
 				'rounded-md px-3 py-1 text-sm font-medium transition-colors',
 				active
-					? 'bg-background text-foreground shadow-sm'
-					: 'text-muted-foreground hover:text-foreground'
+					? 'bg-secondary text-secondary-foreground dark:bg-primary dark:text-primary-foreground shadow-sm'
+					: 'text-muted-foreground hover:text-secondary dark:hover:text-primary'
 			]}
 		>
 			{view.label}
