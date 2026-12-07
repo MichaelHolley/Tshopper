@@ -1,13 +1,18 @@
-<script lang="ts">
-	import { page } from '$app/state';
-
-	const views = [
+<script lang="ts" module>
+	export const views = [
 		{ href: '/', label: 'List' },
 		{ href: '/basics', label: 'Basics' }
 	] as const;
 </script>
 
-<nav aria-label="View" class="bg-muted inline-flex self-start rounded-lg p-0.5">
+<script lang="ts">
+	import { page } from '$app/state';
+	import { cn } from '#lib/utils.js';
+
+	let { class: className }: { class?: string } = $props();
+</script>
+
+<nav aria-label="View" class={cn('bg-muted inline-flex self-start rounded-lg p-0.5', className)}>
 	{#each views as view (view.href)}
 		{@const active = page.url.pathname === view.href}
 		<a
