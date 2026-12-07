@@ -66,11 +66,7 @@
 {/snippet}
 
 {#snippet navSkeleton()}
-	<div class="flex animate-pulse gap-1.5 pb-1 lg:hidden" aria-hidden="true">
-		{#each { length: 3 }, i (i)}
-			<div class="bg-muted h-8 w-24 shrink-0 rounded-md"></div>
-		{/each}
-	</div>
+	<div class="bg-muted h-8 animate-pulse rounded-lg lg:hidden" aria-hidden="true"></div>
 {/snippet}
 
 {#snippet listSkeleton()}
@@ -136,7 +132,7 @@
 			<div
 				class="gutter mx-auto flex w-full max-w-2xl flex-col gap-2 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] @3xl:max-w-6xl"
 			>
-				<ViewSwitch />
+				<ViewSwitch class="hidden lg:inline-flex" />
 				<QueryBoundary message="Could not load stores." skeleton={navSkeleton}>
 					<StoreNav class="lg:hidden" />
 				</QueryBoundary>
