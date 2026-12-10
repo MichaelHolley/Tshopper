@@ -21,6 +21,14 @@ To get more info a library you have access to BTCA to clone their repo by callin
 
 Each entry in the README's Features list is a one-liner: a short emoji-prefixed phrase, with no examples, caveats, limits or links. Put detail in `docs/`.
 
+## Auth
+
+`handle` in `src/hooks.server.ts` is the only auth check, and it denies by default. Pages redirect to `/login`. Remote functions and `/api/*` get a plain 401, which `src/hooks.client.ts` turns into a redirect to `/login`.
+
+- Don't add per-function or per-route auth guards; a new remote function or endpoint is protected without them.
+- A route that must stay reachable without a session (like `/api/alexa`, which verifies Amazon's signature) needs an explicit exemption in `handle`.
+- Login is a form action, not a remote form: remote requests from `/login` arrive before there is a session, so the gate would reject them.
+
 ## Agent Tools
 
 Tools in `src/lib/server/ai.ts` take their arguments from a model, so treat the `inputSchema` as the validation boundary.

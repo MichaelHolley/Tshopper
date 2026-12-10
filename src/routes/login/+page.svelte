@@ -1,12 +1,15 @@
 <script lang="ts">
-	import { login } from '#lib/auth.remote.js';
+	import { enhance } from '$app/forms';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { Label } from '#lib/components/ui/label/index.js';
 	import EyeIcon from '@lucide/svelte/icons/eye';
 	import EyeOffIcon from '@lucide/svelte/icons/eye-off';
 
+	let { form } = $props();
+
 	let showPassword = $state(false);
+	let pending = $state(false);
 </script>
 
 <svelte:head><title>Sign in · Tshopper</title></svelte:head>
@@ -18,14 +21,27 @@
 		<h1 class="text-6xl leading-none font-extrabold tracking-tighter sm:text-7xl">Tshopper</h1>
 		<p class="text-secondary-foreground/70 mt-3 text-lg">Your household's shopping list.</p>
 
-		<form {...login} class="mt-12 flex flex-col gap-2">
+		<form
+			method="POST"
+			class="mt-12 flex flex-col gap-2"
+			use:enhance={() => {
+				pending = true;
+				return async ({ update }) => {
+					await update();
+					pending = false;
+				};
+			}}
+		>
 			<Label for="password">Password</Label>
 			<div class="relative">
 				<Input
 					id="password"
-					{...login.fields._password.as('password')}
+					name="password"
 					type={showPassword ? 'text' : 'password'}
 					autocomplete="current-password"
+					required
+					aria-invalid={form?.error ? true : undefined}
+					aria-describedby={form?.error ? 'password-error' : undefined}
 					class="border-secondary-foreground/25 text-secondary-foreground focus-visible:border-primary focus-visible:ring-primary/30 h-11 bg-black/15 pr-11 dark:bg-black/15"
 					autofocus
 				/>
@@ -45,10 +61,14 @@
 					{/if}
 				</Button>
 			</div>
-			{#if login.result?.error}
-				<p class="text-sm font-medium text-red-300" role="alert">{login.result.error}</p>
+			{#if form?.error}
+				<p id="password-error" class="text-sm font-medium text-red-300" role="alert">
+					{form.error}
+				</p>
 			{/if}
-			<Button type="submit" class="mt-4 h-11 w-full text-base font-semibold">Sign in</Button>
+			<Button type="submit" disabled={pending} class="mt-4 h-11 w-full text-base font-semibold">
+				{pending ? 'Signing in…' : 'Sign in'}
+			</Button>
 		</form>
 	</div>
 </main>

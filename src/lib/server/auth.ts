@@ -1,6 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { getRequestEvent } from '$app/server';
-import { error } from '@sveltejs/kit';
 import { dev } from '$app/env';
 import { APP_PASSWORD, SESSION_SECRET } from '$app/env/private';
 
@@ -24,11 +23,13 @@ function safeEqual(a: string, b: string): boolean {
 	return timingSafeEqual(bufA, bufB);
 }
 
+function hmac(value: string): string {
+	return createHmac('sha256', sessionSecret).update(value).digest('base64url');
+}
+
 // Mixing in the password means changing it signs every device out.
 function sign(issuedAt: string): string {
-	return createHmac('sha256', sessionSecret)
-		.update(`${issuedAt}.${appPassword}`)
-		.digest('base64url');
+	return hmac(`${issuedAt}.${appPassword}`);
 }
 
 export function isLoginLocked(): boolean {
@@ -45,8 +46,9 @@ export function recordFailedLogin(): void {
 	failedLogins.set(ip, entry);
 }
 
+/** Compares digests so the comparison time never reveals the password length. */
 export function verifyPassword(input: string): boolean {
-	return safeEqual(input, appPassword);
+	return safeEqual(hmac(`password:${input}`), hmac(`password:${appPassword}`));
 }
 
 /** Stateless signed token: `<issuedAtMs>.<hmac>`. Survives restarts as long as SESSION_SECRET is stable. */
@@ -81,9 +83,4 @@ export function startSession(): void {
 export function endSession(): void {
 	const { cookies } = getRequestEvent();
 	cookies.delete(SESSION_COOKIE, { path: '/' });
-}
-
-/** Guard for remote functions — throws 401 for callers without a valid session. */
-export function requireAuth(): void {
-	if (!getRequestEvent().locals.authenticated) error(401, 'Not authenticated');
 }
