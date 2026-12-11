@@ -14,15 +14,17 @@ export const init: ServerInit = async () => {
 };
 
 export const handle: Handle = async ({ event, resolve }) => {
-	const { pathname } = event.url;
+	const { url } = event;
 	const authenticated = isAuthenticated(event.cookies.get(SESSION_COOKIE));
-	const onLogin = pathname === LOGIN_PATH && !event.isRemoteRequest;
+	// A remote call's pathname comes from a client header, and a no-JS remote form posts to any page via `?/remote=`
+	const remote = event.isRemoteRequest || url.searchParams.has('/remote');
+	const publicPath = !remote && (url.pathname === LOGIN_PATH || url.pathname === ALEXA_PATH);
 
-	if (authenticated && onLogin) redirect(303, '/');
-	if (authenticated || onLogin || pathname === ALEXA_PATH) return resolve(event);
+	if (authenticated && publicPath && url.pathname === LOGIN_PATH) redirect(303, '/');
+	if (authenticated || publicPath) return resolve(event);
 
 	// A plain response, not `error()`, so the 401 reaches `handleError` in `hooks.client.ts`
-	if (event.isRemoteRequest || pathname.startsWith('/api/')) {
+	if (remote || url.pathname.startsWith('/api/')) {
 		return new Response('Unauthorized', { status: 401 });
 	}
 	redirect(303, LOGIN_PATH);
