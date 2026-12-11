@@ -9,9 +9,9 @@ import type { Actions } from './$types';
 
 export const actions = {
 	default: async ({ request }) => {
-		if (isLoginLocked()) return fail(429, { error: 'Too many attempts, try again later' });
-
+		// Awaiting the body between the lock check and recordFailedLogin would let concurrent guesses all pass the check
 		const password = (await request.formData()).get('password');
+		if (isLoginLocked()) return fail(429, { error: 'Too many attempts, try again later' });
 		if (typeof password !== 'string' || !verifyPassword(password)) {
 			recordFailedLogin();
 			return fail(401, { error: 'Incorrect password' });
