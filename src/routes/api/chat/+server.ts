@@ -42,9 +42,7 @@ const bodySchema = z.object({
 	storeId: z.string().nullable()
 });
 
-export const POST: RequestHandler = async ({ request, locals }) => {
-	if (!locals.authenticated) error(401, 'Not authenticated');
-
+export const POST: RequestHandler = async ({ request }) => {
 	const parsed = bodySchema.safeParse(await request.json());
 	if (!parsed.success) error(400, 'Invalid chat request');
 	const { messages, storeId } = parsed.data;
