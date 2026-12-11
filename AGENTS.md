@@ -23,7 +23,7 @@ Each entry in the README's Features list is a one-liner: a short emoji-prefixed 
 
 ## Auth
 
-`handle` in `src/hooks.server.ts` is the only auth check, and it denies by default. Pages redirect to `/login`. Remote functions and `/api/*` get a plain 401, which `src/hooks.client.ts` turns into a redirect to `/login`.
+`handle` in `src/hooks.server.ts` is the only auth check, and it denies by default. Pages redirect to `/login`. Remote functions and `/api/*` get a plain 401. `src/hooks.client.ts` turns a 401 on a query, the live query or a form into a redirect to `/login`; commands reject to their caller, and `/api/chat` surfaces it as `chat.error`.
 
 - Don't add per-function or per-route auth guards; a new remote function or endpoint is protected without them.
 - A route that must stay reachable without a session (like `/api/alexa`, which verifies Amazon's signature) needs an explicit exemption in `handle`. Exempt only non-remote requests: a remote call's `pathname` comes from a client header.
