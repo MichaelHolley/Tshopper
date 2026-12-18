@@ -7,6 +7,7 @@
 	import { closeProgressNotification, showProgressNotification } from '#lib/notifications.js';
 	import ItemForm from '#lib/components/item-form.svelte';
 	import ShoppingItem from '#lib/components/shopping-item.svelte';
+	import SectionHeading from '#lib/components/section-heading.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
 	import type { ShoppingItem as Item } from '#lib/server/db/schema.js';
@@ -107,31 +108,28 @@
 {/if}
 
 {#if activeItems.length > 0}
-	<div class="border-border flex items-center justify-between gap-3 border-b py-2">
-		<div class="min-w-0">
-			{#if sortMode}
-				<div class="text-sm font-semibold">Reordering</div>
-				<div class="text-muted-foreground text-xs">Drag items by the handle.</div>
-			{:else}
-				<div class="text-muted-foreground text-sm font-semibold">
-					{activeItems.length}
-					{activeItems.length === 1 ? 'item' : 'items'}
-				</div>
-			{/if}
-		</div>
-
-		{#if activeItems.length > 1}
-			<Button
-				variant={sortMode ? 'default' : 'outline'}
-				size="sm"
-				aria-pressed={sortMode}
-				onclick={() => (sortMode = !sortMode)}
-			>
-				<ArrowUpDownIcon />
-				{sortMode ? 'Done' : 'Reorder'}
-			</Button>
+	<SectionHeading description={sortMode ? 'Drag items by the handle.' : undefined}>
+		{#if sortMode}
+			Reordering
+		{:else}
+			{activeItems.length}
+			{activeItems.length === 1 ? 'item' : 'items'}
 		{/if}
-	</div>
+
+		{#snippet actions()}
+			{#if activeItems.length > 1}
+				<Button
+					variant={sortMode ? 'default' : 'outline'}
+					size="sm"
+					aria-pressed={sortMode}
+					onclick={() => (sortMode = !sortMode)}
+				>
+					<ArrowUpDownIcon />
+					{sortMode ? 'Done' : 'Reorder'}
+				</Button>
+			{/if}
+		{/snippet}
+	</SectionHeading>
 {/if}
 
 {#if sortMode}

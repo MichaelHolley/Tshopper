@@ -14,6 +14,7 @@
 	import { toast } from 'svelte-sonner';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
+	import SectionHeading from '#lib/components/section-heading.svelte';
 	import CheckIcon from '@lucide/svelte/icons/check';
 	import HistoryIcon from '@lucide/svelte/icons/history';
 	import ListChecksIcon from '@lucide/svelte/icons/list-checks';
@@ -123,13 +124,10 @@
 			<p class="text-xs">Add the things you buy here regularly.</p>
 		</div>
 	{:else}
-		<div class="border-border text-muted-foreground flex items-center gap-2 border-b py-2">
-			<ListChecksIcon class="size-4" />
-			<span class="text-sm font-semibold">
-				{items.length}
-				{items.length === 1 ? 'basic item' : 'basic items'}
-			</span>
-		</div>
+		<SectionHeading icon={ListChecksIcon}>
+			{items.length}
+			{items.length === 1 ? 'basic item' : 'basic items'}
+		</SectionHeading>
 		<ul class="mt-3 @3xl:columns-[22rem] @3xl:gap-x-6">
 			{#each items as item (item.id)}
 				{@const onList = openNames.has(item.normalizedName)}
@@ -173,10 +171,7 @@
 	{/if}
 
 	<section class="mt-8" aria-labelledby="history-heading">
-		<div class="border-border text-muted-foreground flex items-center gap-2 border-b py-2">
-			<HistoryIcon class="size-4" />
-			<h2 id="history-heading" class="text-sm font-semibold">Recently used</h2>
-		</div>
+		<SectionHeading id="history-heading" icon={HistoryIcon}>Recently used</SectionHeading>
 		{#if history.length === 0}
 			<p class="text-muted-foreground py-6 text-center text-xs">
 				Items you add to {store.name} show up here.
