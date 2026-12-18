@@ -63,7 +63,7 @@
 			aria-current={active ? 'page' : undefined}
 			class={active
 				? 'border-secondary bg-secondary text-secondary-foreground hover:bg-secondary hover:text-secondary-foreground dark:border-primary dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary dark:hover:text-primary-foreground font-semibold'
-				: 'text-muted-foreground hover:bg-secondary/10 hover:text-secondary dark:hover:bg-primary/10 dark:hover:text-primary'}
+				: 'border-border text-muted-foreground dark:border-input dark:text-muted-foreground'}
 		>
 			{view.label}
 		</Button>

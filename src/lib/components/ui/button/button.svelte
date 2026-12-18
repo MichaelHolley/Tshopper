@@ -9,7 +9,7 @@
 			variant: {
 				default: 'bg-primary text-primary-foreground hover:bg-primary/80',
 				outline:
-					'border-border bg-background hover:bg-muted hover:text-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground',
+					'border-secondary/25 bg-background text-secondary hover:bg-secondary/10 hover:text-secondary aria-expanded:bg-secondary/10 dark:border-primary/25 dark:bg-input/30 dark:text-primary dark:hover:bg-primary/10 dark:hover:text-primary dark:aria-expanded:bg-primary/10',
 				secondary:
 					'bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground',
 				ghost:
