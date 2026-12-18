@@ -15,13 +15,13 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import SectionHeading from '#lib/components/section-heading.svelte';
+	import CatalogRow from '#lib/components/catalog-row.svelte';
 	import CheckIcon from '@lucide/svelte/icons/check';
 	import HistoryIcon from '@lucide/svelte/icons/history';
 	import ListChecksIcon from '@lucide/svelte/icons/list-checks';
 	import PlusIcon from '@lucide/svelte/icons/plus';
 	import StarIcon from '@lucide/svelte/icons/star';
 	import StoreIcon from '@lucide/svelte/icons/store';
-	import Trash2Icon from '@lucide/svelte/icons/trash-2';
 	import { SvelteSet } from 'svelte/reactivity';
 
 	const activeStore = getActiveStore();
@@ -131,41 +131,35 @@
 		<ul class="mt-3 @3xl:columns-[22rem] @3xl:gap-x-6">
 			{#each items as item (item.id)}
 				{@const onList = openNames.has(item.normalizedName)}
-				<li
-					class="mb-2 flex min-h-11 break-inside-avoid items-center gap-3 rounded-xl bg-(--row-raised) py-1 pr-1 pl-3 shadow-[0_0_0_1px_var(--color-border)]"
+				<CatalogRow
+					name={item.name}
+					deleteLabel={`Delete ${item.name}`}
+					ondelete={() =>
+						deleteBasicItem({ id: item.id, storeId: store.id }).catch(
+							toastError('Could not delete basic item')
+						)}
 				>
-					<span class="min-w-0 flex-1 truncate font-medium">{item.name}</span>
-					{#if onList}
-						<span class="text-muted-foreground flex shrink-0 items-center gap-1 px-2 text-xs">
-							<CheckIcon class="size-3.5" />
-							On list
-						</span>
-					{:else}
-						<Button
-							variant="outline"
-							size="sm"
-							class="shrink-0"
-							aria-label={`Add ${item.name} to the ${store.name} list`}
-							disabled={adding.has(item.id)}
-							onclick={() => addToList(store.id, item)}
-						>
-							<PlusIcon />
-							List
-						</Button>
-					{/if}
-					<Button
-						variant="ghost"
-						size="icon"
-						class="text-muted-foreground shrink-0"
-						aria-label={`Delete ${item.name}`}
-						onclick={() =>
-							deleteBasicItem({ id: item.id, storeId: store.id }).catch(
-								toastError('Could not delete basic item')
-							)}
-					>
-						<Trash2Icon />
-					</Button>
-				</li>
+					{#snippet action()}
+						{#if onList}
+							<span class="text-muted-foreground flex shrink-0 items-center gap-1 px-2 text-xs">
+								<CheckIcon class="size-3.5" />
+								On list
+							</span>
+						{:else}
+							<Button
+								variant="outline"
+								size="sm"
+								class="shrink-0"
+								aria-label={`Add ${item.name} to the ${store.name} list`}
+								disabled={adding.has(item.id)}
+								onclick={() => addToList(store.id, item)}
+							>
+								<PlusIcon />
+								List
+							</Button>
+						{/if}
+					{/snippet}
+				</CatalogRow>
 			{/each}
 		</ul>
 	{/if}
@@ -179,34 +173,28 @@
 		{:else}
 			<ul class="mt-3 @3xl:columns-[22rem] @3xl:gap-x-6">
 				{#each history as entry (entry.id)}
-					<li
-						class="mb-2 flex min-h-11 break-inside-avoid items-center gap-3 rounded-xl bg-(--row-raised) py-1 pr-1 pl-3 shadow-[0_0_0_1px_var(--color-border)]"
+					<CatalogRow
+						name={entry.name}
+						deleteLabel={`Remove ${entry.name} from recently used`}
+						ondelete={() =>
+							deleteHistoryEntry({ id: entry.id, storeId: store.id }).catch(
+								toastError('Could not remove entry')
+							)}
 					>
-						<span class="min-w-0 flex-1 truncate font-medium">{entry.name}</span>
-						<Button
-							variant="outline"
-							size="sm"
-							class="shrink-0"
-							aria-label={`Make ${entry.name} a basic item of ${store.name}`}
-							disabled={promoting.has(entry.id)}
-							onclick={() => promote(store.id, entry)}
-						>
-							<StarIcon />
-							Basic
-						</Button>
-						<Button
-							variant="ghost"
-							size="icon"
-							class="text-muted-foreground shrink-0"
-							aria-label={`Remove ${entry.name} from recently used`}
-							onclick={() =>
-								deleteHistoryEntry({ id: entry.id, storeId: store.id }).catch(
-									toastError('Could not remove entry')
-								)}
-						>
-							<Trash2Icon />
-						</Button>
-					</li>
+						{#snippet action()}
+							<Button
+								variant="outline"
+								size="sm"
+								class="shrink-0"
+								aria-label={`Make ${entry.name} a basic item of ${store.name}`}
+								disabled={promoting.has(entry.id)}
+								onclick={() => promote(store.id, entry)}
+							>
+								<StarIcon />
+								Basic
+							</Button>
+						{/snippet}
+					</CatalogRow>
 				{/each}
 			</ul>
 		{/if}
