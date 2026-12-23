@@ -220,10 +220,14 @@
 		top: 55%;
 		width: 100%;
 		height: 1px;
-		background-color: currentColor;
+		background-color: var(--color-secondary);
 		transform: translateY(-50%) scaleX(0);
 		transform-origin: left center;
 		transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	:global(.dark) .name::after {
+		background-color: var(--color-primary);
 	}
 
 	[data-checked] .name {
