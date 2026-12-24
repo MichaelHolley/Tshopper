@@ -23,7 +23,7 @@
 	let settingsOpen = $state(false);
 
 	const headerButtonClass =
-		'text-primary hover:bg-primary/15 hover:text-primary dark:hover:bg-primary/15 aria-pressed:bg-primary/15';
+		'text-primary hover:text-primary dark:hover:bg-muted aria-pressed:bg-primary aria-pressed:text-primary-foreground';
 
 	const wide = new MediaQuery('(min-width: 80rem)');
 
@@ -79,7 +79,9 @@
 {/snippet}
 
 <div class="flex min-h-svh flex-col lg:h-svh lg:overflow-hidden">
-	<header class="bg-secondary sticky top-0 z-40 shrink-0 pt-[env(safe-area-inset-top)] lg:static">
+	<header
+		class="brand-surface bg-background sticky top-0 z-40 shrink-0 pt-[env(safe-area-inset-top)] lg:static"
+	>
 		<div
 			class="gutter mx-auto flex h-14 w-full max-w-2xl items-center justify-between gap-2 md:max-w-6xl lg:mx-0 lg:max-w-none"
 		>
@@ -122,7 +124,9 @@
 	</header>
 
 	<div class="flex min-h-0 flex-1">
-		<div class="border-border hidden w-56 shrink-0 overflow-y-auto border-r lg:block">
+		<div
+			class="brand-surface bg-background border-border hidden w-56 shrink-0 overflow-y-auto border-r lg:block"
+		>
 			<QueryBoundary message="Could not load stores." skeleton={railSkeleton}>
 				<StoreRail />
 			</QueryBoundary>

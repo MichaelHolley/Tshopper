@@ -87,7 +87,7 @@
 
 {#if !store}
 	<div class="text-muted-foreground flex flex-col items-center gap-3 py-16">
-		<StoreIcon class="size-10" />
+		<StoreIcon class="text-brand-ink size-10" />
 		<p class="text-sm">Basic items belong to a store — pick one.</p>
 	</div>
 {:else}
@@ -100,7 +100,7 @@
 				aria-label="Basic item name"
 				aria-invalid={duplicate || undefined}
 				aria-describedby={duplicate ? 'basic-duplicate' : undefined}
-				class="h-10"
+				class="brand-surface bg-background dark:bg-background h-10 font-medium"
 			/>
 			<Button type="submit" class="h-10" disabled={!name.trim() || duplicate || pending}>
 				<PlusIcon />
@@ -141,7 +141,9 @@
 				>
 					{#snippet action()}
 						{#if onList}
-							<span class="text-muted-foreground flex shrink-0 items-center gap-1 px-2 text-xs">
+							<span
+								class="text-brand-ink flex shrink-0 items-center gap-1 px-2 text-xs font-medium"
+							>
 								<CheckIcon class="size-3.5" />
 								On list
 							</span>

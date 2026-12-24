@@ -144,7 +144,7 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<form onsubmit={submit} class="composer" data-editing={editing ? true : undefined}>
+<form onsubmit={submit} class="composer brand-surface" data-editing={editing ? true : undefined}>
 	<div class="field">
 		<input
 			bind:this={inputRef}
@@ -213,7 +213,7 @@
 				id={optionId(index)}
 				role="option"
 				aria-selected={index === highlighted}
-				class="hover:bg-muted aria-selected:bg-muted aria-selected:ring-border h-9 cursor-default truncate rounded-lg px-2 text-sm leading-9 select-none aria-selected:font-semibold aria-selected:ring-1 aria-selected:ring-inset"
+				class="hover:bg-accent aria-selected:bg-primary aria-selected:text-primary-foreground h-9 cursor-default truncate rounded-lg px-2 text-sm leading-9 select-none aria-selected:font-semibold"
 				onmousedown={(event) => event.preventDefault()}
 				onclick={() => chooseSuggestion(name)}
 			>
@@ -232,8 +232,7 @@
 		height: 3rem;
 		padding: 0.25rem;
 		border-radius: var(--radius-xl);
-		background-color: var(--row-raised);
-		box-shadow: 0 0 0 1px var(--color-border);
+		background-color: var(--background);
 		transition:
 			background-color 260ms ease-out,
 			box-shadow 200ms ease-out;
@@ -241,13 +240,20 @@
 
 	.composer:focus-within {
 		box-shadow:
-			0 0 0 1px var(--color-ring),
-			0 0 0 4px color-mix(in oklch, var(--color-ring) 35%, transparent);
+			0 0 0 1px var(--ring),
+			0 0 0 4px color-mix(in oklch, var(--ring) 35%, transparent);
 	}
 
 	.composer[data-editing] {
-		background-color: color-mix(in oklab, var(--color-ring) 12%, var(--row-raised));
-		box-shadow: 0 0 0 1px color-mix(in oklch, var(--color-ring) 55%, transparent);
+		--background: var(--brand);
+		--foreground: var(--brand-deep);
+		--muted: oklch(0.374 0.067 181.5 / 12%);
+		--muted-foreground: oklch(0.374 0.067 181.5 / 80%);
+		--border: oklch(0.374 0.067 181.5 / 30%);
+		--ring: var(--brand-deep);
+		--primary: var(--brand-deep);
+		--primary-foreground: var(--brand);
+		caret-color: var(--brand-deep);
 	}
 
 	.field {
@@ -266,7 +272,7 @@
 		background: transparent;
 		font-size: 1rem;
 		font-weight: 500;
-		color: var(--color-foreground);
+		color: var(--foreground);
 		outline: none;
 	}
 
@@ -276,7 +282,7 @@
 		flex-shrink: 0;
 		margin-block: 0.5rem;
 		padding-left: 0.5rem;
-		border-left: 1px solid var(--color-border);
+		border-left: 1px solid var(--border);
 	}
 
 	.qty input {
@@ -286,14 +292,14 @@
 		background: transparent;
 		font-size: 1rem;
 		font-variant-numeric: tabular-nums;
-		color: var(--color-foreground);
+		color: var(--foreground);
 		outline: none;
 	}
 
 	.field input::placeholder,
 	.qty input::placeholder {
 		font-weight: 400;
-		color: var(--color-muted-foreground);
+		color: var(--muted-foreground);
 	}
 
 	kbd {
@@ -304,11 +310,11 @@
 		transform: translateY(-50%);
 		padding: 0.125rem 0.4rem;
 		border-radius: var(--radius-md);
-		background-color: var(--color-muted);
+		background-color: var(--muted);
 		font-family: inherit;
 		font-size: 0.75rem;
 		line-height: 1rem;
-		color: var(--color-muted-foreground);
+		color: var(--muted-foreground);
 		pointer-events: none;
 	}
 

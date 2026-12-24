@@ -177,13 +177,13 @@
 </script>
 
 <div class="bg-card flex min-h-0 flex-1 flex-col">
-	<div class="flex flex-row items-start justify-between gap-2 p-4">
+	<div class="brand-surface bg-background flex flex-row items-start justify-between gap-2 p-4">
 		<div class="flex flex-col gap-0.5">
 			{#if variant === 'sheet'}
-				<Sheet.Title>Assistant</Sheet.Title>
+				<Sheet.Title class="text-primary">Assistant</Sheet.Title>
 				<Sheet.Description>{DESCRIPTION}</Sheet.Description>
 			{:else}
-				<h2 class="text-foreground text-base font-medium">Assistant</h2>
+				<h2 class="text-primary text-base font-medium">Assistant</h2>
 				<p class="text-muted-foreground text-sm">{DESCRIPTION}</p>
 			{/if}
 		</div>
@@ -225,7 +225,7 @@
 									<Button
 										variant="outline"
 										size="sm"
-										class="text-muted-foreground h-auto min-h-7 max-w-full gap-1.5 py-1 whitespace-normal"
+										class="h-auto min-h-7 max-w-full gap-1.5 py-1 whitespace-normal"
 										disabled={busy}
 										onclick={() => sendSuggestion(prompt)}
 									>
@@ -246,7 +246,7 @@
 										{#if part.type === 'text'}
 											<Bubble.Root
 												align={isUser ? 'end' : 'start'}
-												variant={isUser ? 'default' : 'muted'}
+												variant={isUser ? 'secondary' : 'muted'}
 											>
 												<Bubble.Content class="whitespace-pre-wrap">{part.text}</Bubble.Content>
 											</Bubble.Root>
@@ -266,7 +266,7 @@
 													{:else if status === 'running'}
 														<WrenchIcon />
 													{:else}
-														<CheckIcon class="text-secondary dark:text-primary" />
+														<CheckIcon class="text-brand-ink" />
 													{/if}
 												</Trace.Icon>
 												<Trace.Title>{TOOL_LABELS[name] ?? name}</Trace.Title>
@@ -280,7 +280,7 @@
 
 					{#if awaitingReply}
 						<div class="text-muted-foreground flex items-center gap-2 text-sm">
-							<Spinner aria-hidden="true" />
+							<Spinner class="text-brand-ink" aria-hidden="true" />
 							Thinking…
 						</div>
 					{/if}
@@ -310,7 +310,9 @@
 				aria-hidden="true"
 				onchange={handleFileChange}
 			/>
-			<InputGroup.Root>
+			<InputGroup.Root
+				class="has-disabled:bg-transparent has-disabled:opacity-100 dark:has-disabled:bg-input/30"
+			>
 				{#if image && imagePreview}
 					<InputGroup.Addon align="block-start">
 						<Attachment.Root size="xs">

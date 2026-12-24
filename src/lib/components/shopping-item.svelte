@@ -177,18 +177,19 @@
 	.row:focus-visible {
 		outline: none;
 		box-shadow:
-			0 0 0 1px var(--color-ring),
-			0 0 0 4px color-mix(in oklch, var(--color-ring) 40%, transparent);
+			0 0 0 1px var(--ring),
+			0 0 0 4px color-mix(in oklch, var(--ring) 40%, transparent);
 	}
 
 	@media (hover: hover) {
 		.row:hover:not([data-checked]) {
 			background-color: var(--row-raised-hover);
+			box-shadow: 0 0 0 1px color-mix(in oklab, var(--brand-ink) 45%, transparent);
 		}
 	}
 
 	.row:active:not([data-checked], [data-dragging]) {
-		background-color: var(--row-sunk);
+		background-color: var(--accent);
 		transition-duration: 60ms;
 	}
 
@@ -220,14 +221,10 @@
 		top: 55%;
 		width: 100%;
 		height: 1px;
-		background-color: var(--color-secondary);
+		background-color: var(--brand-ink);
 		transform: translateY(-50%) scaleX(0);
 		transform-origin: left center;
 		transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
-	:global(.dark) .name::after {
-		background-color: var(--color-primary);
 	}
 
 	[data-checked] .name {
@@ -241,12 +238,23 @@
 
 	.quantity {
 		flex-shrink: 0;
+		padding: 0.125rem 0.5rem;
+		border-radius: var(--radius-md);
+		background-color: var(--accent);
 		font-size: 0.75rem;
-		font-weight: 400;
+		font-weight: 500;
 		line-height: 1rem;
 		font-variant-numeric: tabular-nums;
-		color: var(--color-muted-foreground);
-		transition: color 260ms ease-out;
+		color: var(--accent-foreground);
+		transition:
+			color 260ms ease-out,
+			background-color 260ms ease-out;
+	}
+
+	[data-checked] .quantity {
+		background-color: transparent;
+		font-weight: 400;
+		color: var(--muted-foreground);
 	}
 
 	@media (prefers-reduced-motion: reduce) {

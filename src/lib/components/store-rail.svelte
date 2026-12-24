@@ -25,9 +25,7 @@
 			aria-current={active ? 'true' : undefined}
 			class={[
 				'flex h-9 items-center gap-2.5 rounded-lg px-2 text-left text-sm transition-colors active:translate-y-px',
-				active
-					? 'bg-secondary/10 text-secondary ring-secondary/25 dark:bg-primary/12 dark:text-primary dark:ring-primary/25 font-semibold ring-1 ring-inset'
-					: 'hover:bg-secondary/5 dark:hover:bg-primary/5'
+				active ? 'bg-primary text-primary-foreground font-semibold' : 'hover:bg-muted'
 			]}
 			onclick={() => selectStore(activeStore, entry.id)}
 		>
@@ -35,17 +33,16 @@
 				aria-hidden="true"
 				class={[
 					'size-2.5 shrink-0 rounded-full',
-					!entry.color && 'border border-current opacity-40'
+					entry.color
+						? ['ring-1', active ? 'ring-primary-foreground' : 'ring-foreground/60']
+						: 'border border-current opacity-60'
 				]}
 				style={entry.color ? `background-color: ${entry.color}` : undefined}
 			></span>
 			<span class="min-w-0 flex-1 truncate">{entry.name}</span>
 			{#if open > 0}
 				<span
-					class={[
-						'text-xs tabular-nums',
-						active ? 'text-secondary dark:text-primary' : 'text-muted-foreground'
-					]}
+					class={['text-xs tabular-nums', active ? 'text-primary-foreground' : 'text-primary']}
 					aria-label={`${open} ${open === 1 ? 'item' : 'items'}`}
 				>
 					{open}

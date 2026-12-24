@@ -13,7 +13,7 @@
 <Sonner
 	theme={theme.mode}
 	class="toaster group"
-	style="--normal-bg: var(--color-popover); --normal-text: var(--color-popover-foreground); --normal-border: var(--color-border);"
+	style="--normal-bg: var(--secondary); --normal-text: var(--secondary-foreground); --normal-border: var(--sidebar-border);"
 	toastOptions={{
 		classes: {
 			toast: 'cn-toast'
@@ -25,10 +25,10 @@
 		<Loader2Icon class="size-4 animate-spin" />
 	{/snippet}
 	{#snippet successIcon()}
-		<CircleCheckIcon class="size-4" />
+		<CircleCheckIcon class="text-primary size-4" />
 	{/snippet}
 	{#snippet errorIcon()}
-		<OctagonXIcon class="size-4" />
+		<OctagonXIcon class="size-4 text-red-300" />
 	{/snippet}
 	{#snippet infoIcon()}
 		<InfoIcon class="size-4" />

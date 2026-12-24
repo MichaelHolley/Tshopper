@@ -155,7 +155,7 @@
 		{#if store}
 			<span class="size-10 rounded-full" style={`background-color: ${store.color}`}></span>
 		{:else}
-			<ShoppingCartIcon class="size-10" />
+			<ShoppingCartIcon class="text-brand-ink size-10" />
 		{/if}
 		<p class="text-sm">
 			No items in
@@ -208,7 +208,9 @@
 		</AlertDialog.Header>
 		<AlertDialog.Footer>
 			<AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
-			<AlertDialog.Action onclick={confirmClearChecked}>Clear</AlertDialog.Action>
+			<AlertDialog.Action variant="destructive" onclick={confirmClearChecked}>
+				Clear
+			</AlertDialog.Action>
 		</AlertDialog.Footer>
 	</AlertDialog.Content>
 </AlertDialog.Root>

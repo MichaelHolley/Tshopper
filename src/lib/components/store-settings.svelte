@@ -155,7 +155,7 @@
 					{:else}
 						<button
 							type="button"
-							class="hover:text-foreground/80 min-w-0 flex-1 truncate py-2 text-left font-medium"
+							class="hover:text-brand-ink min-w-0 flex-1 truncate py-2 text-left font-medium"
 							aria-label={`Edit ${entry.name}`}
 							onclick={() => edit(entry)}
 						>
@@ -163,7 +163,7 @@
 						</button>
 					{/if}
 					{#if isDefault}
-						<span class="text-muted-foreground flex shrink-0 items-center gap-1 pr-1 text-xs">
+						<span class="text-brand-ink flex shrink-0 items-center gap-1 pr-1 text-xs font-medium">
 							<HouseIcon aria-hidden="true" class="size-3.5" />
 							Opens first
 						</span>
@@ -215,7 +215,7 @@
 		{:else}
 			<button
 				type="button"
-				class="text-muted-foreground hover:text-foreground hover:bg-muted/50 flex h-11 w-full items-center gap-2 pl-5 text-left transition-colors"
+				class="text-brand-ink hover:bg-accent hover:text-accent-foreground flex h-11 w-full items-center gap-2 pl-5 text-left transition-colors"
 				onclick={() => (draft = { id: null, name: '', color: DEFAULT_COLOR })}
 			>
 				<PlusIcon aria-hidden="true" class="size-4" />

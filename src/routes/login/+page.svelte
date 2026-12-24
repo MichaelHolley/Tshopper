@@ -15,11 +15,13 @@
 <svelte:head><title>Sign in · Tshopper</title></svelte:head>
 
 <main
-	class="bg-secondary text-secondary-foreground flex min-h-svh items-center justify-center px-6 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+	class="brand-surface bg-background flex min-h-svh items-center justify-center px-6 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
 >
 	<div class="w-full max-w-sm">
-		<h1 class="text-6xl leading-none font-extrabold tracking-tighter sm:text-7xl">Tshopper</h1>
-		<p class="text-secondary-foreground/70 mt-3 text-lg">Your household's shopping list.</p>
+		<h1 class="text-primary text-6xl leading-none font-extrabold tracking-tighter sm:text-7xl">
+			Tshopper
+		</h1>
+		<p class="text-muted-foreground mt-3 text-lg">Your household's shopping list.</p>
 
 		<form
 			method="POST"
@@ -42,14 +44,14 @@
 					required
 					aria-invalid={form?.error ? true : undefined}
 					aria-describedby={form?.error ? 'password-error' : undefined}
-					class="border-secondary-foreground/25 text-secondary-foreground focus-visible:border-primary focus-visible:ring-primary/30 h-11 bg-black/15 pr-11 dark:bg-black/15"
+					class="h-11 bg-black/15 pr-11 dark:bg-black/15"
 					autofocus
 				/>
 				<Button
 					type="button"
 					variant="ghost"
 					size="icon"
-					class="text-secondary-foreground/60 hover:text-secondary-foreground absolute inset-y-0 right-0 h-full w-11 hover:bg-transparent dark:hover:bg-transparent"
+					class="text-muted-foreground absolute inset-y-0 right-0 h-full w-11 hover:bg-transparent dark:hover:bg-transparent"
 					aria-label={showPassword ? 'Hide password' : 'Show password'}
 					aria-pressed={showPassword}
 					onclick={() => (showPassword = !showPassword)}
@@ -62,7 +64,7 @@
 				</Button>
 			</div>
 			{#if form?.error}
-				<p id="password-error" class="text-sm font-medium text-red-300" role="alert">
+				<p id="password-error" class="text-sm font-medium text-destructive" role="alert">
 					{form.error}
 				</p>
 			{/if}

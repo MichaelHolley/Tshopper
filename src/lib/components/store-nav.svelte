@@ -39,7 +39,7 @@
 	>
 		<Select.Trigger
 			aria-label="Store"
-			class="bg-background hover:bg-secondary/10 dark:hover:bg-primary/10 min-w-0 flex-1 [&>svg]:text-secondary dark:[&>svg]:text-primary"
+			class="bg-card hover:bg-accent dark:hover:bg-accent min-w-0 flex-1 [&>svg]:text-brand-ink"
 		>
 			<span class="flex min-w-0 items-center gap-2 font-medium">
 				{@render storeLabel(activeEntry)}
@@ -62,8 +62,8 @@
 			variant="outline"
 			aria-current={active ? 'page' : undefined}
 			class={active
-				? 'border-secondary bg-secondary text-secondary-foreground hover:bg-secondary hover:text-secondary-foreground dark:border-primary dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary dark:hover:text-primary-foreground font-semibold'
-				: 'border-border text-muted-foreground dark:border-input dark:text-muted-foreground'}
+				? 'border-brand-ink bg-brand-ink text-brand-ink-foreground hover:bg-brand-ink hover:text-brand-ink-foreground dark:bg-brand-ink font-semibold'
+				: 'border-input bg-card'}
 		>
 			{view.label}
 		</Button>

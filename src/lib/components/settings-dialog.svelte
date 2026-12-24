@@ -63,10 +63,10 @@
 <Dialog.Root bind:open>
 	<Dialog.Content
 		class="flex max-h-[calc(100svh-2rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-md"
-		closeButtonClass="top-3.5"
+		closeButtonClass="brand-surface top-3.5"
 	>
-		<Dialog.Header class="border-b px-5 pt-5 pb-4">
-			<Dialog.Title class="text-base">Settings</Dialog.Title>
+		<Dialog.Header class="brand-surface bg-background px-5 pt-5 pb-4">
+			<Dialog.Title class="text-primary text-base">Settings</Dialog.Title>
 		</Dialog.Header>
 
 		<div class="flex flex-col gap-8 overflow-y-auto px-5 pt-5 pb-6">
@@ -99,7 +99,7 @@
 							{#each themeModes as { value, label, icon: Icon } (value)}
 								<RadioGroup.Item
 									{value}
-									class="text-muted-foreground hover:text-foreground data-[state=checked]:bg-background data-[state=checked]:text-foreground focus-visible:ring-ring/50 flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium outline-none focus-visible:ring-2 data-[state=checked]:shadow-xs"
+									class="text-muted-foreground hover:text-brand-ink data-[state=checked]:bg-brand-ink data-[state=checked]:text-brand-ink-foreground focus-visible:ring-ring/50 flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium outline-none focus-visible:ring-2"
 								>
 									<Icon aria-hidden="true" class="size-3.5" />
 									{label}
